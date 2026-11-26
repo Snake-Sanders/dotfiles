@@ -4,3 +4,11 @@ UV_PYTHON = "3.11"
 [tasks.qa]
 description = "Run all quality checks (fmt, clippy, test) for a Rust project"
 run = "$HOME/.config/mise/scripts/qa.sh"
+
+[tasks.flash_release]
+description = "Flash release bootloader + app + image trailer (-- --help for usage)"
+run = "$HOME/.config/mise/scripts/flash.sh release"
+
+[tasks.flash_debug]
+description = "Flash debug bootloader + app + image trailer (-- --help for usage)"
+run = "$HOME/.config/mise/scripts/flash.sh debug"

@@ -8,3 +8,5 @@ tmux/plugins/
 .zcompdump*
 .zsh_history
 .zsh_sessions/
+/herdr/session-snapshots
+/herdr/herdr.sock.agent

@@ -9,7 +9,7 @@ bat = "0.26.1"
 "cargo:hexyl" = "0.17.0"
 "cargo:systemfd" = "0.4.6"
 "cargo:worktrunk" = "0.31.0"
-# cliamp = "2.2.0"
+cliamp = { version = "2.2.0", os = ["macos"] }   # not available for Linux
 cmake = "4.3.1"
 delta = "0.19.2"
 eza = "0.23.5"

@@ -116,6 +116,14 @@ mise prune
 
 > description: Don't put work-internal tools from the work git server (e.g. `rustmeter`) in the dotfiles: the repo is personal, so work URLs and credentials don't belong there. Install those manually.
 
+## OS-specific tools
+
+```toml
+cliamp = { version = "2.2.0", os = ["macos"] }   # skipped on Linux
+```
+
+> description: Official mise tool option (`linux`, `macos`, `windows`; list several if needed). On other OSes the tool is ignored: no install, no `missing` warning. Use it for single tools; a whole group (like the work tools) gets its own file such as `config.linux.toml`.
+
 ## Per-project `.mise.toml` without touching `.gitignore`
 
 ```sh

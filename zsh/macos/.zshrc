@@ -29,7 +29,6 @@ eval "$(atuin init zsh --disable-up-arrow)"
 eval "$(starship init zsh)"
 
 # aliases are defined in mise
-[[ -f "$HOME/.cargo/env" ]] && source "$HOME/.cargo/env"
 [[ -f "$HOME/export-esp.sh" ]] && source "$HOME/export-esp.sh"
 [[ -f "$HOME/.config/shell/secrets.sh" ]] && source "$HOME/.config/shell/secrets.sh"
 

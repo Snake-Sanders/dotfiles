@@ -30,6 +30,7 @@ zoxide = "0.10.0"
 [dotfiles]
 "~/.config/starship.toml" = "~/dotfiles/starship.toml"
 "~/.config/mise" = "~/dotfiles/mise"
+"~/.zshenv" = "~/dotfiles/zsh/.zshenv"
 "~/.config/zsh" = "~/dotfiles/zsh"
 "~/.config/aerospace" = "~/dotfiles/aerospace"
 "~/.config/ag" = "~/dotfiles/ag"

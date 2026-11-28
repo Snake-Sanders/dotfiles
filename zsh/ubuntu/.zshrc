@@ -1,7 +1,6 @@
 # Set the path to this dir in ~/.zshenv
 # export ZDOTDIR="$HOME/.config/zsh/ubuntu/"
 
-export PATH="$HOME/.local/bin:$PATH"
 
 # Path to oh-my-zsh
 export ZSH="$HOME/.oh-my-zsh"
@@ -23,8 +22,7 @@ bindkey -M viins '^[[200~' bracketed-paste
 
 # Activate mise (must be before using tools installed by mise)
 # auto_env can't be set in mise.toml itself (chicken-and-egg with file discovery),
-# so it must be exported before mise runs to pick up config.linux.toml on this OS
-export MISE_AUTO_ENV=1
+# so MISE_AUTO_ENV=1 is exported in ~/.zshenv (dotfiles/zsh/.zshenv) before mise runs
 eval "$(mise activate zsh)"
 
 # Set up fzf key bindings and fuzzy completion
@@ -38,7 +36,6 @@ eval "$(atuin init zsh --disable-up-arrow)"
 # eval last
 eval "$(starship init zsh)"
 
-[ -f "$HOME/.cargo/env" ] && source "$HOME/.cargo/env"
 [ -f "$HOME/.config/shell/secrets.sh" ] && source "$HOME/.config/shell/secrets.sh"
 [ -f "$HOME/.config/shell/linux.sh" ] && source "$HOME/.config/shell/linux.sh"
 
@@ -51,8 +48,6 @@ export VPS_ROOT_DIR="${HOME}/src/tracking_models"
 export GOOSE_BIN_DIR="$HOME/.local/bin/goose"
 export PATH="$GOOSE_BIN_DIR:$PATH"
 
-# rust env
-. "$HOME/.local/share/../bin/env"
 
 # Syntax highlighting (must be last)
 source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh

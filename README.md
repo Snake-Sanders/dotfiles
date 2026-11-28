@@ -2,19 +2,16 @@
 
 Development Environment Configuration on MacOS
 
-```
-cd ~
-git clone git@github.com:Snake-Sanders/dotfiles.git
-mise dotfiles apply
-```
+**New machine / disaster recovery: follow [`docs/00_recovery.md`](docs/00_recovery.md).**
 
-Route zsh to the config:
-
-Edit `~/.zshenv` file:
+Short version:
 
 ```
-export ZDOTDIR="$HOME/.config/zsh/<OS>"
+git clone git@github.com:Snake-Sanders/dotfiles.git ~/dotfiles
+cd ~/dotfiles && mise trust && mise bootstrap dotfiles apply
 ```
+
+`~/.zshenv` is a symlink to `zsh/.zshenv`; it picks `~/.config/zsh/<OS>` by itself.
 
 ## Target directory
 
@@ -30,14 +27,14 @@ which maps each module to its target under `~/.config`, e.g.:
 To add a module
 
 1. add an entry to `[dotfiles]` in `dotfiles/mise/config.toml`
-2. `mise dotfiles apply`
+2. `mise bootstrap dotfiles apply`
 
 To remove a module
 
 1. delete its entry from `[dotfiles]`
 2. `rm ~/.config/<module>` (mise won't remove existing symlinks on its own)
 
-Check current state any time with `mise dotfiles status`.
+Check current state any time with `mise bootstrap dotfiles status`.
 
 ## Migrating other machines off stow
 
@@ -46,4 +43,4 @@ pulling — `stow -D .` needs the old `.stowrc`, which the pull removes:
 
 1. `cd ~/dotfiles && stow -D .`
 2. `git pull`
-3. `mise dotfiles apply`
+3. `mise bootstrap dotfiles apply`

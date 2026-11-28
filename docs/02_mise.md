@@ -1,150 +1,106 @@
 # Mise
 
-<!--toc:start-->
-- [Mise](#mise)
-  - [Install](#install)
-  - [Restore from config](#restore-from-config)
-  - [Install tools globally](#install-tools-globally)
-  - [Tools](#tools)
-    - [Starship](#starship)
-    - [FZF](#fzf)
-    - [Silver search](#silver-search)
-    - [FD](#fd)
-    - [RipGrep](#ripgrep)
-<!--toc:end-->
-
-<https://mise.jdx.dev/>
+<https://mise.jdx.dev/>. Setting up a new machine: see `00_recovery.md`.
 
 ## Install
 
-    brew install mise
-  
-Add mise to the shell. Usually in your .bashrc / .zshrc:
-
-    eval "$(mise activate zsh)"
-
-## Restore from config
-
-To install all the tools defined in the config file. Copy the file and run
-
-Copy the config file
-
-    ~/.config/mise/config.toml
-
-Install the dependencies
-
-    mise install
-
-## Install tools globally
-
-You can search for tools with:
-
-    mise tool <name>
-
-To install new tools globally, example `bat`:
-
-    mise use -g bat@latest
-
-To install cargo packages
-
-    mise use -g --pin cargo:bookokrat
-
-To install brew pacakages
-
-    mise use -g brew:bjarneo/cliamp/cliamp
-
-## Pin all tools
-
-Once all the tools are installed it is recommended to pin them.
-
-    mise use -g --pin bat
-
-or pin a tool installed git cargo:
-
-    mise use -g --pin cargo:bookokrat
-
-You can check all the mise tools with:
-
-    mise list
-
-## Add `.mise.toml` to a project
-
-You can add `.mise.toml` to git project to define specific tool versions.
-
-You can also add it without having to change `.gitignore`. To do so:
-
-1. `cd /path/to/repo`
-2. `echo ".mise.toml" >> .git/info/exclude`
-3. `mise use rust@1.89`
-
-`.git/info/exclude` is repo-local ignore.
-
-## Tools
-
-Here is a list of CLI tools. The majority are installed by `mise`.
-I can't install `ag` so for now stays with `brew`.
-
-### Starship
-
-I dropped Power Level 10k for Starship, the previous was convoluting the environment variables and the configuration files.
-
-<https://starship.rs/>
-
-`brew install starship`
-
-Add the following to the end of ~/.zshrc:
-
-`eval "$(starship init zsh)"`
-
-The config file goes in `~/.config/starship.toml`
-
-### FZF
-
-Install `fzf`
-
-`berew install fzf`
-
-now configure fzf in `.zshrc`
-
-```bash
-# Set up fzf key bindings and fuzzy completion
-source <(fzf --zsh)
+```sh
+curl https://mise.run | sh      # Linux → ~/.local/bin/mise
+brew install mise               # macOS
 ```
 
-### Silver search
+> description: Activation is already in the dotfiles: `mise activate zsh` in `.zshrc` (interactive shells), shims on PATH in `.zshenv` (scripts, cron, ssh). Don't add it anywhere else.
 
-Install `ag`
+## Where the config lives
 
-`berew install the_silver_searcher`
+| File | Loaded | Contains |
+|---|---|---|
+| `~/.config/mise/config.toml` | always | global tools, `[dotfiles]`, shell aliases, tasks |
+| `~/.config/mise/config.linux.toml` | Linux only (`MISE_AUTO_ENV=1` in `.zshenv`) | Linux env vars, `qa` / `flash_*` tasks |
+| `<repo>/mise.toml` or `.mise.toml` | inside that repo | per-project tools and tasks |
 
-Now configure `ag` in `.zshrc`
+`~/.config/mise` is a symlink to `~/dotfiles/mise`, so edits go straight into git.
 
-```bash
-# use silver searcher (ag) plug for find files ignoring .git
-export FZF_DEFAULT_COMMAND='ag --hidden --ignore .git -l -g ""'
-```
+> description: Keep a tool in **one** global file only. When two global files set the same tool, one silently wins (this happened with `rust` in `config.toml` vs `mise.toml`).
 
-### FD
-
-Alternative version for `find`
-It is required by `Telescope` nvim plug.
-
-<https://github.com/sharkdp/fd>
-
-`brew install fd`
-
-### RipGrep
-
-Another replacement for grep, this is needed for nvim grep function
-`<leader> + ps` which uses ripgrep underneath.
-
-```bash
-brew install ripgrep
-```
-
-### Atuin
-
+## Daily commands
 
 ```sh
-atuin import zsh
+mise ls                        # installed tools + where each version comes from
+mise install                   # install everything in the config
+mise use -g --pin bat          # add a tool globally, pinned to the current version
+mise use -g --pin cargo:bookokrat
+mise outdated                  # what has newer versions
+mise upgrade <tool>            # upgrade within the pinned range
+mise uninstall <tool>@<ver>    # remove an install (does NOT edit the config)
+mise prune                     # remove installs no config references
+mise self-update
+mise doctor                    # when something is weird
 ```
+
+> description: `mise uninstall` only removes files. If the config still requests that version you get `mise WARN missing: <tool>@<ver>` in every new shell; fix the config line.
+
+## Dotfiles (symlinks)
+
+```sh
+mise bootstrap dotfiles status         # what is linked
+mise bootstrap dotfiles apply          # create missing links
+mise bootstrap dotfiles apply '~/.zshenv'   # just one
+```
+
+Add a link: add `"~/target" = "~/dotfiles/source"` under `[dotfiles]`, then `apply`.
+Remove a link: delete the entry, then `rm ~/target` (mise won't remove it).
+
+> description: `mise dotfiles …` is deprecated; use `mise bootstrap dotfiles …`. If the target already exists as a real file, rename it first or use `--force`.
+
+## Tasks
+
+```sh
+mise tasks                     # list
+mise run qa                    # fmt + clippy + test (Rust project, Linux)
+mise run flash_debug -- --help
+mise run bootstrap             # new machine one-offs
+mise run embedded
+```
+
+> description: Global tasks are defined in `config.toml` / `config.linux.toml`; scripts live in `~/dotfiles/mise/scripts/`.
+
+## Rust with mise
+
+Rules:
+
+1. **One** global rust in mise: `rust = "stable"`. Don't add more global Rust versions.
+2. Projects pin their version with `rust-toolchain.toml`, not a mise `rust = …` line.
+3. Check what a project uses: `cd <repo> && rustc -V`.
+
+> description: Each mise Rust version gets its own `RUSTUP_HOME` **and** `CARGO_HOME` (`~/.local/share/mise/installs/rust/<ver>/`). `rust-toolchain.toml` installs into whichever is active, so several mise Rust versions mean the same toolchain downloaded several times, and separate `cargo install` bin folders. With one mise Rust, everything lands in one place. `~/.rustup` is no longer used.
+
+Where things end up:
+
+| What | Path |
+|---|---|
+| toolchains (1.89.0, stable, …) | `~/.local/share/mise/installs/rust/stable/toolchains/` |
+| crates.io cache | `~/.local/share/mise/installs/rust/stable/registry/` |
+| new `cargo install` / `binstall` binaries | `~/.local/share/mise/installs/rust/stable/bin/` |
+| older cargo tools (probe-rs, defmt-print, …) | `~/.cargo/bin` (still on PATH) |
+
+## Per-project `.mise.toml` without touching `.gitignore`
+
+```sh
+cd /path/to/repo
+echo ".mise.toml" >> .git/info/exclude     # repo-local ignore
+mise use node@22                            # example: not rust, see rules above
+```
+
+## Tools not managed by mise
+
+| Tool | Install | Why |
+|---|---|---|
+| `ag` (silver searcher) | `apt install silversearcher-ag` / `brew install the_silver_searcher` | not available in mise; used by `FZF_DEFAULT_COMMAND` |
+
+## Tool notes
+
+- **fzf**: `FZF_DEFAULT_COMMAND` uses `ag`, ignore list in `~/.config/ag/.ignore`.
+- **starship**: config in `~/.config/starship.toml` (linked from dotfiles); `eval "$(starship init zsh)"` must stay last in `.zshrc`.
+- **atuin**: first time on a machine run `atuin import zsh`.
+- **nvim** needs `fd` and `ripgrep`; both come from mise.

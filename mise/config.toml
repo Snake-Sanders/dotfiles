@@ -2,6 +2,13 @@
 atuin = "18.22.0"
 bat = "0.26.1"
 "cargo:bookokrat" = "0.3.12"
+# general cargo tools; work/embedded ones are in config.linux.toml
+"cargo:binsider" = "0.3.2"
+"cargo:cargo-sweep" = "0.8.0"
+"cargo:csvlens" = "0.15.1"
+"cargo:hexyl" = "0.17.0"
+"cargo:systemfd" = "0.4.6"
+"cargo:worktrunk" = "0.31.0"
 # cliamp = "2.2.0"
 cmake = "4.3.1"
 delta = "0.19.2"
@@ -55,12 +62,6 @@ herdr plugin install lmilojevicc/herdr-splits.nvim --yes
 herdr plugin install yuk1ty/herdr-spreader --yes
 """
 
-# Install utils for embedded development
-# Execute: mise run embedded
-[tasks.embedded]
-run = """
-cargo-binstall hexyl binsider
-"""
 
 [shell_alias]
 # applies the configured herdr layout

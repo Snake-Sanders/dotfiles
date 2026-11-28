@@ -117,9 +117,9 @@ git clone https://github.com/zsh-users/zsh-syntax-highlighting ~/.zsh/zsh-syntax
 
 Then **close the terminal and open a new one** (log out/in if `chsh` doesn't apply).
 
-**Check:** new terminal opens without errors; `which nvim starship cargo` all point into `~/.local/share/mise/`
+**Check:** new terminal opens without errors; `which nvim starship cargo probe-rs defmt-print` all point into `~/.local/share/mise/`
 
-> description: Installs every tool listed in `~/.config/mise/config.toml` (nvim, rust, fzf, atuin, starship, …). Rust `stable` comes with its own rustup.
+> description: Installs every tool listed in `~/.config/mise/config.toml` (nvim, rust, fzf, atuin, starship, …) plus, on Linux, `config.linux.toml` (work/embedded `cargo:` tools: probe-rs, defmt-print, cargo-binutils, …). Rust `stable` comes with its own rustup. On a fresh machine `cargo-binstall` isn't there yet, so the cargo tools compile from source: expect several minutes.
 
 ---
 
@@ -127,7 +127,6 @@ Then **close the terminal and open a new one** (log out/in if `chsh` doesn't app
 
 ```sh
 mise run bootstrap     # mermaid-cli, cargo-binstall, herdr plugins
-mise run embedded      # hexyl, binsider
 ```
 
 **Check:** `which cargo-binstall`
@@ -136,18 +135,13 @@ mise run embedded      # hexyl, binsider
 
 ---
 
-## 9. Cargo tools (embedded workflow)
-
-```sh
-cargo binstall -y probe-rs-tools defmt-print cargo-binutils cargo-bloat \
-  cargo-deny cargo-about cargo-license bindgen-cli csvlens cyme systemfd worktrunk
-```
+## 9. Work-only tools
 
 `rustmeter`: internal work tool, so install it following the team's instructions.
 
-**Check:** `probe-rs --version && defmt-print --version`
+**Check:** `rustmeter --help`
 
-> description: These are not tracked by mise. They install into the active Rust's `CARGO_HOME` (`~/.local/share/mise/installs/rust/stable/bin`). The list is taken from the old machine's `~/.cargo/.crates.toml`.
+> description: Every other cargo tool is declared in `mise/config.toml` and was installed in step 7. `rustmeter` comes from the work git server, so it stays out of the personal dotfiles.
 
 ---
 

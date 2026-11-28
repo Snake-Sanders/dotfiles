@@ -60,7 +60,6 @@ mise tasks                     # list
 mise run qa                    # fmt + clippy + test (Rust project, Linux)
 mise run flash_debug -- --help
 mise run bootstrap             # new machine one-offs
-mise run embedded
 ```
 
 > description: Global tasks are defined in `config.toml` / `config.linux.toml`; scripts live in `~/dotfiles/mise/scripts/`.
@@ -81,8 +80,41 @@ Where things end up:
 |---|---|
 | toolchains (1.89.0, stable, …) | `~/.local/share/mise/installs/rust/stable/toolchains/` |
 | crates.io cache | `~/.local/share/mise/installs/rust/stable/registry/` |
-| new `cargo install` / `binstall` binaries | `~/.local/share/mise/installs/rust/stable/bin/` |
-| older cargo tools (probe-rs, defmt-print, …) | `~/.cargo/bin` (still on PATH) |
+| cargo tools declared as `cargo:<crate>` (probe-rs, defmt-print, …) | `~/.local/share/mise/installs/cargo-<crate>/<ver>/bin/` |
+| ad-hoc `cargo install` (avoid; add a `cargo:` entry instead) | `~/.local/share/mise/installs/rust/stable/bin/` |
+
+## Cargo packages
+
+Install cargo tools through mise, not `cargo install`.
+
+| Kind of tool | File | Example |
+|---|---|---|
+| general (all machines) | `config.toml` | csvlens, hexyl, cargo-sweep |
+| work / embedded (Linux only) | `config.linux.toml` | probe-rs-tools, defmt-print, cargo-binutils |
+
+```sh
+# general tool -> config.toml
+mise use -g --pin cargo:cargo-expand
+
+# work/embedded tool -> config.linux.toml
+mise use -p ~/.config/mise/config.linux.toml --pin cargo:probe-rs-tools
+
+# specific version
+mise use -g cargo:cargo-expand@1.0.95
+
+# from a git repo (tag, branch or rev)
+mise use -g "cargo:https://github.com/user/repo@tag:v1.0.0"
+
+# try once without adding it to any config
+mise x cargo:cargo-expand -- cargo expand
+
+# remove: delete the line from the config, then
+mise prune
+```
+
+> description: `-g` and `-p` write the entry into the dotfiles, so `mise install` restores it on a new machine. mise uses `cargo-binstall` (prebuilt binary) when available, else compiles. Each tool gets its own folder, so it survives a Rust version change. Plain `cargo install` is untracked, lands in the Rust install's `bin/`, and disappears from PATH when the global Rust changes.
+
+> description: Don't put work-internal tools from the work git server (e.g. `rustmeter`) in the dotfiles: the repo is personal, so work URLs and credentials don't belong there. Install those manually.
 
 ## Per-project `.mise.toml` without touching `.gitignore`
 

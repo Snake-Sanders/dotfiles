@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Log out
+Comment=Log out (sway)
+Exec=sh -c "exec ~/.config/sway/scripts/power.sh logout"
+Icon=system-log-out
+Terminal=false
+Categories=System;
+Keywords=power;session;logout;exit;
+OnlyShowIn=sway;

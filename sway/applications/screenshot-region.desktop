@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot: Region
+Comment=Select an area and annotate it in satty
+Exec=sh -c "exec ~/.config/sway/scripts/screenshot.sh region"
+Icon=applets-screenshooter
+Terminal=false
+Categories=Utility;
+Keywords=screenshot;capture;print;snip;satty;
+OnlyShowIn=sway;

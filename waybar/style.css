@@ -1,0 +1,65 @@
+/* Catppuccin Macchiato */
+@define-color base     #24273a;
+@define-color mantle   #1e2030;
+@define-color surface0 #363a4f;
+@define-color surface1 #494d64;
+@define-color overlay0 #6e738d;
+@define-color text     #cad3f5;
+@define-color blue     #8aadf4;
+@define-color green    #a6da95;
+@define-color yellow   #eed49f;
+@define-color red      #ed8796;
+@define-color mauve    #c6a0f6;
+
+* {
+  font-family: "FiraMono Nerd Font";
+  font-size: 13px;
+  min-height: 0;
+  border: none;
+  border-radius: 0;
+}
+
+window#waybar {
+  background: alpha(@base, 0.92);
+  color: @text;
+  border-radius: 10px;
+  border: 1px solid @surface1;
+}
+
+tooltip {
+  background: @mantle;
+  border: 1px solid @surface1;
+  border-radius: 8px;
+}
+
+#workspaces { margin-left: 4px; }
+
+#workspaces button {
+  color: @overlay0;
+  padding: 0 8px;
+  margin: 4px 2px;
+  border-radius: 6px;
+  background: transparent;
+}
+#workspaces button:hover { background: @surface0; color: @text; box-shadow: none; }
+#workspaces button.focused { background: @blue; color: @base; }
+#workspaces button.urgent  { background: @red;  color: @base; }
+
+#mode { color: @mauve; padding: 0 10px; }
+
+#clock { font-weight: bold; }
+
+#tray, #pulseaudio, #bluetooth, #network, #battery, #custom-power {
+  padding: 0 10px;
+  margin: 4px 0;
+}
+
+#pulseaudio.muted   { color: @overlay0; }
+#bluetooth.off, #bluetooth.disabled { color: @overlay0; }
+#bluetooth.connected { color: @blue; }
+#network.disconnected { color: @red; }
+#battery.charging, #battery.plugged { color: @green; }
+#battery.warning:not(.charging)  { color: @yellow; }
+#battery.critical:not(.charging) { color: @red; }
+
+#custom-power { color: @red; margin-right: 6px; }

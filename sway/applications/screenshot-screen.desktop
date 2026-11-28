@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot: Full screen
+Comment=Capture the whole screen and annotate it in satty
+Exec=sh -c "exec ~/.config/sway/scripts/screenshot.sh screen"
+Icon=applets-screenshooter
+Terminal=false
+Categories=Utility;
+Keywords=screenshot;capture;print;snip;satty;
+OnlyShowIn=sway;

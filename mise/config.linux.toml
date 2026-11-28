@@ -1,6 +1,7 @@
 [tools]
 # work/embedded cargo tools (Linux = work machine); rustmeter is work-internal, installed manually
 "cargo:bindgen-cli" = "0.70.1"
+"cargo:bluetui" = "0.8.0"
 "cargo:cargo-about" = "0.8.4"
 "cargo:cargo-binutils" = "0.4.0"
 "cargo:cargo-bloat" = "0.12.1"
@@ -9,6 +10,8 @@
 "cargo:cyme" = "2.2.11"
 "cargo:defmt-print" = "1.0.0"
 "cargo:probe-rs-tools" = "0.31.0"
+"cargo:satty" = "0.23.0"
+"cargo:wiremix" = "0.11.0"
 
 [env]
 UV_PYTHON = "3.11"

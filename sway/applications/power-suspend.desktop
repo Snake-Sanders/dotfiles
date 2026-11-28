@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Suspend
+Comment=Suspend (sway)
+Exec=sh -c "exec ~/.config/sway/scripts/power.sh suspend"
+Icon=weather-clear-night
+Terminal=false
+Categories=System;
+Keywords=power;session;sleep;suspend;
+OnlyShowIn=sway;

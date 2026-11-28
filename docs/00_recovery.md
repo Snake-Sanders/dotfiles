@@ -175,6 +175,8 @@ Create `~/.gitconfig` (work) and `~/.gitconfig-personal` → follow `00_git.md`.
 | ARM GNU toolchain | Download `arm-gnu-toolchain-14.3.rel1-x86_64-arm-none-eabi` from Arm, extract to `/opt/` (path is hardcoded in `.zshrc`) |
 | J-Link / probe access | Install SEGGER J-Link (adds `99-jlink.rules`), then `sudo usermod -aG plugdev,dialout $USER` and log out/in |
 | Ghostty | `snap install ghostty --classic` |
+| Sway + launcher | `sudo apt install sway fuzzel waybar mako-notifier slurp jq xdg-desktop-portal-wlr brightnessctl` (configs come from `[dotfiles]`; pick "Sway" at the login screen) |
+| Build deps for `wiremix` / `bluetui` / `satty` (mise cargo tools) | `sudo apt install pkg-config libclang-dev libpipewire-0.3-dev libdbus-1-dev libgtk-4-dev libadwaita-1-dev libepoxy-dev` (libclang is for bindgen in wiremix's pipewire bindings), then `mise install` |
 | Nerd Font | FiraMono Nerd Font → `~/.fonts/` → `fc-cache -fv` |
 | tmux plugins | `git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm`, then in tmux `<prefix> I` |
 | GNOME shortcuts | `dconf load /org/gnome/desktop/wm/keybindings/ < ~/dotfiles/ubuntu/settings/keybindings.bkp` (same for `peripherals.bkp` → `/org/gnome/desktop/peripherals/`) |

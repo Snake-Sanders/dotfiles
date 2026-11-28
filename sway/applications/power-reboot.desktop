@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Reboot
+Comment=Reboot (sway)
+Exec=sh -c "exec ~/.config/sway/scripts/power.sh reboot"
+Icon=system-reboot
+Terminal=false
+Categories=System;
+Keywords=power;session;restart;reboot;reset;
+OnlyShowIn=sway;

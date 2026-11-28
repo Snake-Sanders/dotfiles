@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Shut down
+Comment=Shut down (sway)
+Exec=sh -c "exec ~/.config/sway/scripts/power.sh shutdown"
+Icon=system-shutdown
+Terminal=false
+Categories=System;
+Keywords=power;session;poweroff;shutdown;off;power down;power off;
+OnlyShowIn=sway;

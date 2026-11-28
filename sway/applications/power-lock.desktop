@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Lock screen
+Comment=Lock screen (sway)
+Exec=sh -c "exec ~/.config/sway/scripts/power.sh lock"
+Icon=system-lock-screen
+Terminal=false
+Categories=System;
+Keywords=power;session;lock;
+OnlyShowIn=sway;

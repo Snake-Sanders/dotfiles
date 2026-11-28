@@ -1,0 +1,27 @@
+# Catppuccin Macchiato
+font=FiraMono Nerd Font 11
+background-color=#24273af0
+text-color=#cad3f5
+border-color=#8aadf4
+progress-color=over #363a4f
+border-size=2
+border-radius=10
+padding=12
+margin=10
+width=360
+max-visible=5
+default-timeout=6000
+anchor=top-right
+
+[urgency=high]
+border-color=#f5a97f
+default-timeout=0
+
+# volume/brightness popups from sway/scripts/osd.sh
+[app-name=osd]
+anchor=bottom-center
+width=260
+margin=0,0,80,0
+default-timeout=1500
+progress-color=over #8aadf4
+group-by=app-name

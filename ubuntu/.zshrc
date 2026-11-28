@@ -57,7 +57,6 @@ alias la="la -la"
 alias lla="ls -la"
 alias work="cd /src/lambda"
 alias tree="tree -L 2"
-alias panic="~/ubuntu/panic"
 alias bat="batcat"
 
 # kanata.sh lauches the command to set the home row mode: 

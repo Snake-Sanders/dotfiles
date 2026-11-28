@@ -12,9 +12,6 @@ boombox() {
 
 [ -f "$HOME/.config/shell/lambda.sh" ] && source "$HOME/.config/shell/lambda.sh"
 
-panic() {
-  "$HOME/ubuntu/panic" "$@"
-}
 
 deepseek() {
   command ollama run deepseek-coder:6.7b "$@"

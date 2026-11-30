@@ -2,6 +2,14 @@ work() {
   cd "$HOME/src/lambda" "$@"
 }
 
+next() {
+  cd "$HOME/src/next" "$@"
+}
+
+optixsync() {
+  cd "$HOME/src/optixsync/" "$@"
+}
+
 notes() {
   cd "$HOME/src/my/notes" "$@"
 }
@@ -11,7 +19,6 @@ boombox() {
 }
 
 [ -f "$HOME/.config/shell/lambda.sh" ] && source "$HOME/.config/shell/lambda.sh"
-
 
 deepseek() {
   command ollama run deepseek-coder:6.7b "$@"

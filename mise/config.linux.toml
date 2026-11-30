@@ -29,3 +29,7 @@ run = "$HOME/.config/mise/scripts/flash.sh release"
 [tasks.flash_debug]
 description = "Flash debug bootloader + app + image trailer (-- --help for usage)"
 run = "$HOME/.config/mise/scripts/flash.sh debug"
+
+[tasks.alif-wrap]
+description = "Run Alif SETOOLS serial tools in Ubuntu 24.04 Docker (glibc >= 2.42 fix): -- [--undo] <setools-dir>..."
+run = "$HOME/.config/mise/scripts/alif-docker-wrap.sh"

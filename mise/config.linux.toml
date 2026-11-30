@@ -1,4 +1,6 @@
 [tools]
+# overrides rust from config.toml: llvm-tools for cargo-objcopy, thumbv6m for the Next MCU (STM32L0)
+rust = { version = "stable", components = "llvm-tools", targets = "thumbv6m-none-eabi" }
 # work/embedded cargo tools (Linux = work machine); rustmeter is work-internal, installed manually
 "cargo:bindgen-cli" = "0.70.1"
 "cargo:bluetui" = "0.8.0"
